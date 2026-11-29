@@ -37,21 +37,17 @@ h1 span {
 }
 
 .anh-bao {
-  width: 280px;
-  max-width: 100%;
-  margin: 0 auto 20px;
+  width: 100%;
+  margin: 0 0 20px;
 }
 
 .anh-banner {
   display: block;
   width: 100%;
-  max-width: 280px;
   max-height: 280px;
   object-fit: cover;
   border-radius: 8px;
   margin: 16px 0;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .caption {
