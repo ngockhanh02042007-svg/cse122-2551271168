@@ -1,0 +1,86 @@
+:root {
+  --xanh-tieu-de: #1565c0;
+  --do-drop-cap: #c62828;
+  --trang: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  color: #222222;
+  font-family: "Times New Roman", Times, serif;
+  background: #f5f7fa;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: var(--xanh-tieu-de);
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+h1 span {
+  display: block;
+}
+
+.anh-bao {
+  width: 280px;
+  max-width: 100%;
+  margin: 0 auto 20px;
+}
+
+.anh-banner {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 16px 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.caption {
+  width: 100%;
+  margin: 20px 0;
+  padding: 8px 12px;
+  color: var(--trang);
+  background: var(--xanh-tieu-de);
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: right;
+}
+
+p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+p::first-letter {
+  float: left;
+  color: var(--do-drop-cap);
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 0.85;
+  padding: 0.1rem 0.35rem 0 0;
+}
