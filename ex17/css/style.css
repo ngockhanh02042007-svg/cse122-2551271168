@@ -1,0 +1,141 @@
+:root {
+  --do: #d51f1f;
+  --do-nut: #c94a32;
+  --xanh: #22a94a;
+  --chu-dam: #202020;
+  --chu-nhat: #697386;
+  --vien: #d8dce3;
+  --nen-trang: #ffffff;
+  --nen-trang-xam: #f4f5f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--nen-trang-xam);
+  color: var(--chu-dam);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.trang-dang-ky {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.the-dang-ky {
+  width: min(540px, 100%);
+  padding: 22px 24px 26px;
+  border: 1px solid #e4e6ea;
+  border-radius: 10px;
+  background: var(--nen-trang);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.the-dang-ky h1 {
+  margin: 0;
+  color: var(--do);
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.mo-ta {
+  margin: 4px 0 20px;
+  color: var(--chu-nhat);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.nhom-truong {
+  margin-bottom: 13px;
+}
+
+.nhom-truong label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nhom-truong input {
+  width: 100%;
+  height: 44px;
+  padding: 9px 12px;
+  border: 2px solid var(--vien);
+  border-radius: 7px;
+  background: var(--nen-trang);
+  color: var(--chu-dam);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.nhom-truong input:focus {
+  border-color: #94a3b8;
+}
+
+.nhom-truong input.input-ok {
+  border-color: var(--xanh);
+}
+
+.nhom-truong input.input-loi {
+  border-color: var(--do);
+}
+
+.thong-bao {
+  display: block;
+  min-height: 18px;
+  margin-top: 3px;
+  color: var(--do);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.thong-bao.hop-le {
+  color: var(--xanh);
+}
+
+.the-dang-ky button {
+  width: 100%;
+  height: 44px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--do-nut);
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.the-dang-ky button:hover {
+  background: #ae3824;
+}
+
+.the-dang-ky button:focus-visible,
+.nhom-truong input:focus-visible {
+  outline: 3px solid rgba(201, 74, 50, 0.25);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .trang-dang-ky {
+    align-items: flex-start;
+    padding: 16px 10px;
+  }
+
+  .the-dang-ky {
+    padding: 20px 16px 22px;
+  }
+}
