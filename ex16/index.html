@@ -1,75 +1,60 @@
-const danhSachKyQuan = [
-  {
-    ten: "Vịnh Hạ Long",
-    hinhAnh: "vinh-ha-long.jpg",
-    moTa: "Gần 2.000 đảo đá vôi, Di sản thiên nhiên thế giới.",
-    chiTiet: "Vịnh Hạ Long nổi tiếng với hàng nghìn đảo đá vôi và cảnh quan biển độc đáo."
-  },
-  {
-    ten: "Hang Sơn Đoòng",
-    hinhAnh: "hang-son-doong.jpg",
-    moTa: "Hang động tự nhiên lớn nhất thế giới, thuộc Quảng Bình.",
-    chiTiet: "Hang có hệ sinh thái riêng, sông ngầm và những khối thạch nhũ khổng lồ."
-  },
-  {
-    ten: "Thác Bản Giốc",
-    hinhAnh: "thac-ban-gioc.jpg",
-    moTa: "Thác nước đẹp nhất Việt Nam, nằm ở Cao Bằng.",
-    chiTiet: "Thác trải dài trên biên giới Việt - Trung với dòng nước trắng xóa."
-  },
-  {
-    ten: "Fansipan",
-    hinhAnh: "fansipan.jpg",
-    moTa: "\"Nóc nhà Đông Dương\", cao 3.147 m thuộc Lào Cai.",
-    chiTiet: "Fansipan là đỉnh núi cao nhất Đông Dương, nổi tiếng với cảnh quan núi rừng."
-  },
-  {
-    ten: "Đồng bằng sông Cửu Long",
-    hinhAnh: "dong-bang-song-cuu-long.jpg",
-    moTa: "Vựa lúa, vựa trái cây nước của miền Nam.",
-    chiTiet: "Vùng đồng bằng có mạng lưới sông ngòi dày đặc và nền văn hóa sông nước."
-  },
-  {
-    ten: "Động Phong Nha",
-    hinhAnh: "dong-phong-nha.jpg",
-    moTa: "Hệ thống hang động kỳ vĩ, Di sản thiên nhiên thế giới.",
-    chiTiet: "Động có hang khô, hang nước và các cảnh quan đá vôi tuyệt đẹp."
-  }
-];
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 16 - Danh sách việc cần làm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang-todo">
+    <section class="the-todo" aria-labelledby="tieu-de-todo">
+      <header class="tieu-de-todo">
+        <h1 id="tieu-de-todo">Danh sách việc cần làm</h1>
+        <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+      </header>
 
-const luoiKyQuan = document.querySelector("#luoi-ky-quan");
+      <div class="noi-dung-todo">
+        <form id="form-them-viec" class="form-them-viec">
+          <label class="sr-only" for="nhap-viec">Nhập việc cần làm</label>
+          <input
+            id="nhap-viec"
+            type="text"
+            placeholder="Nhập việc cần làm..."
+            autocomplete="off"
+          >
+          <button type="submit">Thêm</button>
+        </form>
 
-luoiKyQuan.innerHTML = danhSachKyQuan
-  .map((kyQuan, index) => `
-    <article class="ky-quan" tabindex="0" aria-expanded="false">
-      <img src="images/${kyQuan.hinhAnh}" alt="${kyQuan.ten}">
-      <div class="noi-dung">
-        <h2>${index + 1}. ${kyQuan.ten}</h2>
-        <p>${kyQuan.moTa}</p>
-        <p class="chi-tiet">${kyQuan.chiTiet}</p>
+        <ul id="danh-sach-viec" class="danh-sach-viec" aria-live="polite">
+          <li class="muc-viec da-hoan-thanh">
+            <button class="nut-trang-thai" type="button" aria-label="Đánh dấu chưa hoàn thành">
+              <span class="hop-kiem"></span>
+            </button>
+            <span class="ten-viec">Đọc chương HTML5 cơ bản</span>
+            <button class="nut-xoa" type="button" aria-label="Xoá việc Đọc chương HTML5 cơ bản">Xoá</button>
+          </li>
+          <li class="muc-viec">
+            <button class="nut-trang-thai" type="button" aria-label="Đánh dấu hoàn thành">
+              <span class="hop-kiem"></span>
+            </button>
+            <span class="ten-viec">Làm bài tập CSS Grid</span>
+            <button class="nut-xoa" type="button" aria-label="Xoá việc Làm bài tập CSS Grid">Xoá</button>
+          </li>
+          <li class="muc-viec">
+            <button class="nut-trang-thai" type="button" aria-label="Đánh dấu hoàn thành">
+              <span class="hop-kiem"></span>
+            </button>
+            <span class="ten-viec">Quay video OBS nộp bài</span>
+            <button class="nut-xoa" type="button" aria-label="Xoá việc Quay video OBS nộp bài">Xoá</button>
+          </li>
+        </ul>
+
+        <p id="thong-ke-viec" class="thong-ke-viec">Còn 2 việc chưa hoàn thành</p>
       </div>
-    </article>
-  `)
-  .join("");
+    </section>
+  </main>
 
-luoiKyQuan.querySelectorAll(".ky-quan").forEach((theKyQuan) => {
-  theKyQuan.addEventListener("mouseenter", () => {
-    theKyQuan.classList.add("dang-noi-bat");
-  });
-
-  theKyQuan.addEventListener("mouseleave", () => {
-    theKyQuan.classList.remove("dang-noi-bat");
-  });
-
-  theKyQuan.addEventListener("click", () => {
-    const dangMo = theKyQuan.classList.toggle("dang-mo");
-    theKyQuan.setAttribute("aria-expanded", String(dangMo));
-  });
-
-  theKyQuan.addEventListener("keydown", (suKien) => {
-    if (suKien.key === "Enter" || suKien.key === " ") {
-      suKien.preventDefault();
-      theKyQuan.click();
-    }
-  });
-});
+  <script src="js/script.js"></script>
+</body>
+</html>
