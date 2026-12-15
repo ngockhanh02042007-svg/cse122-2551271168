@@ -1,0 +1,156 @@
+:root {
+  --nen-trang: #ffffff;
+  --vo-may-tinh: #111827;
+  --man-hinh: #1f2937;
+  --nut-so: #25313f;
+  --nut-phep-tinh: #0d6efd;
+  --nut-xoa: #dc2626;
+  --nut-bang: #16a34a;
+  --chu-trang: #ffffff;
+  --chu-xanh: #a3e635;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--nen-trang);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.trang-may-tinh {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.may-tinh {
+  width: min(600px, 100%);
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--vo-may-tinh);
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.24);
+}
+
+.man-hinh {
+  display: flex;
+  min-height: 166px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--man-hinh);
+  overflow: hidden;
+}
+
+.phep-tinh {
+  max-width: 100%;
+  color: var(--chu-xanh);
+  font-size: 22px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: right;
+  opacity: 0.75;
+}
+
+.ket-qua {
+  max-width: 100%;
+  margin-top: 10px;
+  color: var(--chu-xanh);
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nut {
+  min-height: 78px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--nut-so);
+  color: var(--chu-trang);
+  font: inherit;
+  font-size: 28px;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.nut:hover {
+  filter: brightness(1.14);
+}
+
+.nut:active {
+  transform: translateY(2px);
+}
+
+.nut:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.nut-phep-tinh {
+  background: var(--nut-phep-tinh);
+}
+
+.nut-xoa {
+  background: var(--nut-xoa);
+}
+
+.nut-bang {
+  background: var(--nut-bang);
+}
+
+.nut-so-0 {
+  grid-column: span 2;
+}
+
+@media (max-width: 520px) {
+  .trang-may-tinh {
+    padding: 12px;
+  }
+
+  .may-tinh {
+    padding: 16px;
+  }
+
+  .man-hinh {
+    min-height: 132px;
+    margin-bottom: 16px;
+    padding: 18px;
+  }
+
+  .phep-tinh {
+    font-size: 18px;
+  }
+
+  .ket-qua {
+    font-size: 44px;
+  }
+
+  .ban-phim {
+    gap: 8px;
+  }
+
+  .nut {
+    min-height: 64px;
+    font-size: 24px;
+  }
+}
