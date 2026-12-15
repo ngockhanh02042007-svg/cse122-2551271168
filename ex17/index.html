@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 17 - Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang-dang-ky">
+    <form id="form-dang-ky" class="the-dang-ky" novalidate>
+      <h1>Đăng ký tài khoản</h1>
+      <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+      <div class="nhom-truong">
+        <label for="ho-ten">Họ và tên</label>
+        <input id="ho-ten" name="ho-ten" type="text" value="Nguyễn Văn An" autocomplete="name">
+        <span class="thong-bao" aria-live="polite"></span>
+      </div>
+
+      <div class="nhom-truong">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="an.nv@" autocomplete="email">
+        <span class="thong-bao" aria-live="polite"></span>
+      </div>
+
+      <div class="nhom-truong">
+        <label for="mat-khau">Mật khẩu</label>
+        <input id="mat-khau" name="mat-khau" type="password" value="123456" autocomplete="new-password">
+        <span class="thong-bao" aria-live="polite"></span>
+      </div>
+
+      <div class="nhom-truong">
+        <label for="xac-nhan-mat-khau">Xác nhận mật khẩu</label>
+        <input id="xac-nhan-mat-khau" name="xac-nhan-mat-khau" type="password" value="123456" autocomplete="new-password">
+        <span class="thong-bao" aria-live="polite"></span>
+      </div>
+
+      <button type="submit">Đăng ký</button>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
