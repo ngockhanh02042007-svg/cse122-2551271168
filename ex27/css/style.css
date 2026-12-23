@@ -1,0 +1,51 @@
+:root {
+  --card-img-height: 175px;
+  --page-bg: #f8f9fa;
+  --surface-bg: #ffffff;
+  --text-main: #212529;
+  --text-muted: #6c757d;
+  --border-color: #dee2e6;
+}
+
+.card-img-top {
+  width: 100%;
+  height: var(--card-img-height);
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .card-img-top {
+    height: 200px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #121417;
+    --surface-bg: #1c1f24;
+    --text-main: #f1f3f5;
+    --text-muted: #adb5bd;
+    --border-color: #2f353d;
+  }
+
+  body.bg-1 {
+    background-color: var(--page-bg) !important;
+    color: var(--text-main);
+  }
+
+  .card,
+  .accordion-item,
+  .dialog {
+    background-color: var(--surface-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+  }
+
+  .fg-3 {
+    color: var(--text-muted) !important;
+  }
+}
