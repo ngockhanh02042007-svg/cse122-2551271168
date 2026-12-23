@@ -1,19 +1,19 @@
 # cse122-2551271168
 
-Repository lưu trữ các bài thực hành (`ex01` – `ex26`) môn **Phát triển ứng dụng Web cơ bản (CSE122)** — Trường Đại học Thủy Lợi (CSE.TLU).
+Repository lưu trữ các bài thực hành (`ex01` – `ex27`) môn **Phát triển ứng dụng Web cơ bản (CSE122)** — Trường Đại học Thủy Lợi (CSE.TLU).
 
 ## Description
 
-### Bài 26 (`ex26/`): Form đăng ký CLB Lập trình Web với Bootstrap
-Xây dựng biểu mẫu **“Đăng ký Câu lạc bộ Lập trình Web”** sử dụng **Bootstrap 6 (`6.0.0-alpha.2`)**, CSS tùy chỉnh và JavaScript thuần.
-- **Thẻ căn giữa & header màu:** `.card.club-card.shadow-sm.mx-auto` (`max-width: 720px`) với tiêu đề `.bg-success.fg-contrast-success.fw-bold.fs-lg`.
-- **Lưới biểu mẫu đáp ứng (`form.row.g-5` & `md:col-6`):** Chia 2 cột đều từ `≥ 768px` cho các trường ngắn (`Họ và tên`, `Mã sinh viên`, `Email`, `Lớp`) và trải rộng `col-12` cho nhóm radio, `textarea`, checkbox và hàng nút.
-- **Điều khiển chuẩn Bootstrap 6:** `.form-field`, `<select class="form-control">`, `.radio` xếp ngang với `.d-flex.flex-wrap.gap-7`, `.check`, nút `.btn-solid.theme-secondary` / `.btn-solid.theme-success` và xác thực bằng `data-bs-validate`.
-- **Tương tác JavaScript (`js/script.js`):** Chặn tải lại trang, kiểm tra hợp lệ bằng `checkValidity()`, hiển thị kết quả trong `.alert.theme-success` và tự ẩn lại khi bấm **Nhập lại**.
-- **Hỗ trợ Dark Mode:** Khai báo biến CSS trong `:root` và chuyển màu tự động qua `@media (prefers-color-scheme: dark)`.
+### Bài 27 (`ex27/`): Trang sản phẩm du lịch với Card, Modal & Accordion
+Xây dựng trang **“Danh lam thắng cảnh”** kết hợp 3 thành phần tương tác của **Bootstrap 6 (`6.0.0-alpha.2`)**:
+- **Lưới 3 thẻ địa danh (`row g-7`, `sm:col-6 lg:col-4`):** Hiển thị 1 cột trên điện thoại, 2 cột từ `≥ 576px` và 3 cột bằng nhau từ `≥ 1024px`. Mỗi thẻ `.card.h-100.shadow-sm` có ảnh `.card-img-top` cao `175px` (`object-fit: cover`, khai báo đủ `width`, `height`, `alt`), tiêu đề, mô tả mờ `.fg-3` và nút `.btn-solid.theme-danger.mt-auto.w-100` căn đáy.
+- **Hộp thoại chi tiết (`<dialog class="dialog" id="md">`):** Mở bằng `data-bs-toggle="dialog"` / `data-bs-target="#md"`, lắng nghe sự kiện `show.bs.dialog` trong `<script type="module">` với hàm tách biệt (`updateDialogContent`, `handleDialogShow`) để cập nhật `#mdTitle` và `#mdBody` từ `data-title` / `data-info`.
+- **Accordion không cần JS (`div.accordion.theme-primary#ac`):** Sử dụng `<details class="accordion-item" name="ac">` kèm `summary.accordion-header` và `svg.accordion-icon`, tự động đóng mục còn lại khi mở mục mới.
+- **CSS tùy chỉnh (`css/style.css`):** Khai báo biến trong `:root`, bổ sung `@media (max-width: 767.98px)` cho màn hình nhỏ và `@media (prefers-color-scheme: dark)` cho giao diện tối.
 
-### Bài 25 (`ex25/`): Trang du lịch với Navbar & Grid
-Trang chủ giới thiệu địa danh du lịch của **CSE.TLU Travel** dùng Bootstrap 6 (`lg:navbar-expand`, `<dialog class="drawer drawer-end">`, `row g-7`, `md:col-4`, `card h-100 shadow-sm`, hỗ trợ Dark Mode và tối ưu `width`/`height` ảnh).
+### Các bài gần đây khác
+- **Bài 26 (`ex26/`):** Form đăng ký CLB Lập trình Web với Bootstrap 6 (`form.row.g-5`, `md:col-6`, `.form-field`, `.radio`, `.check`, `data-bs-validate`, xử lý submit/reset bằng JS).
+- **Bài 25 (`ex25/`):** Trang du lịch **CSE.TLU Travel** với Navbar Drawer (`lg:navbar-expand`), Hero Banner và lưới 12 cột (`row g-7`, `md:col-4`).
 
 ## Project Structure
 
@@ -21,20 +21,17 @@ Trang chủ giới thiệu địa danh du lịch của **CSE.TLU Travel** dùng 
 cse122-2551271168/
 ├── .gitignore
 ├── README.md
-├── docs/
-│   ├── ex25-preview.png
-│   └── ex26-preview.png
 ├── ex01/ ... ex24/
 ├── ex25/
-│   ├── index.html
-│   ├── css/style.css
-│   └── images/
-└── ex26/
+├── ex26/
+└── ex27/
     ├── index.html
     ├── css/
     │   └── style.css
-    └── js/
-        └── script.js
+    └── images/
+        ├── 2-son-doong.jpg
+        ├── 5-mekong.jpg
+        └── 6-phong-nha.jpg
 ```
 
 ## Installation & Usage
@@ -44,19 +41,11 @@ cse122-2551271168/
    git clone https://github.com/ngockhanh02042007-svg/cse122-2551271168.git
    cd cse122-2551271168
    ```
-2. Chạy máy chủ cục bộ cho bài muốn xem (ví dụ `ex26`):
+2. Chạy máy chủ cục bộ cho bài muốn xem (ví dụ `ex27`):
    ```bash
-   python -m http.server 8000 --directory ex26
+   python -m http.server 8000 --directory ex27
    ```
-3. Mở `http://localhost:8000` trên trình duyệt để trải nghiệm biểu mẫu, kiểm tra validation, gửi đăng ký và nhấn **Nhập lại**.
-
-## Preview
-
-### Bài 26 — Form đăng ký CLB Lập trình Web
-![Giao diện Bài 26 - Form đăng ký CLB Lập trình Web](docs/ex26-preview.png)
-
-### Bài 25 — CSE.TLU Travel
-![Giao diện Bài 25 - CSE.TLU Travel](docs/ex25-preview.png)
+3. Truy cập `http://localhost:8000` trên trình duyệt (Chrome/Edge) để xem lưới Card, bấm **Chi tiết** mở hộp thoại `<dialog>` và đóng/mở các mục Accordion.
 
 ## Author
 
