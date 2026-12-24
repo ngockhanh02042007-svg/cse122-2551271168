@@ -1,18 +1,20 @@
 # cse122-2551271168
 
-Repository lưu trữ các bài thực hành (`ex01` – `ex29`) môn **Phát triển ứng dụng Web cơ bản (CSE122)** — Trường Đại học Thủy Lợi (CSE.TLU).
+Repository lưu trữ trọn bộ 30 bài thực hành (`ex01` – `ex30`) môn **Phát triển ứng dụng Web cơ bản (CSE122)** — Trường Đại học Thủy Lợi (CSE.TLU).
 
 ## Description
 
-### Bài 29 (`ex29/`): Bảng dữ liệu sinh viên & Phân trang
-Xây dựng giao diện **“Bảng kết quả học tập”** bằng **Bootstrap 6 (`6.0.0-alpha.2`)** kết hợp CSS tùy chỉnh và ES Module tương tác:
-- **Khung thẻ & thanh tiêu đề:** Nền trang `.bg-1`, nội dung trong `.container > .card.shadow-sm > .card-body.p-7`, hàng tiêu đề `.d-flex.justify-content-between.align-items-center.mb-5` gồm `h4.fw-bold.mb-0` và huy hiệu `.badge.badge-lg.theme-primary` (“Học kỳ 2 - 2026”).
-- **Bảng dữ liệu đáp ứng:** `.table-responsive > table.table.table-striped.table-hover.align-middle`, đầu bảng `<thead data-bs-theme="dark">` gồm 6 cột (`#`, `Mã SV`, `Họ và tên`, `Lớp`, `Điểm TB`, `Trạng thái`), hiển thị 5 sinh viên kèm huy hiệu `.badge.theme-success` (“Đạt”) và `.badge.theme-warning` (“Thi lại”).
-- **Phân trang tương tác (`ul.pagination.justify-content-center.mb-0`):** Đầy đủ nút `Trước`, `1`, `2`, `3`, `Sau` cùng `<script type="module">` tách hàm đặt tên (`updateNavButton`, `setActivePage`, `handlePaginationClick`) cập nhật trạng thái `.active`, `aria-current="page"` và `.disabled` khi chuyển trang.
-- **CSS tùy chỉnh (`css/style.css`):** Khai báo biến màu trong `:root` (có màu nền mặc định ở chế độ sáng), trạng thái `:focus-visible`, `@media (max-width: 767.98px)` cho màn hình nhỏ và `@media (prefers-color-scheme: dark)` không dùng `!important`.
+### Bài 30 (`ex30/`): Bảng điều khiển quản trị Admin Dashboard
+Xây dựng giao diện quản trị **“CSE.TLU Admin — Bảng điều khiển học phần Web”** toàn màn hình bằng **Bootstrap 6 (`6.0.0-alpha.2`)** kết hợp CSS tùy chỉnh:
+- **Khung toàn màn hình:** Nền `.bg-1`, bố cục `.container-fluid.px-0 > .row.g-0.min-vh-100` không khe hở giữa thanh bên và vùng nội dung chính.
+- **Thanh bên trái (`aside.sidebar.bg-inverse.fg-white.p-5`):** Rộng cố định `230px` trên desktop, tiêu đề `CSE.TLU Admin` và menu dọc 4 mục (`Tổng quan` đang chọn `.active.bg-primary.fg-white.rounded`, cùng `Sinh viên`, `Bài tập`, `Báo cáo` chữ trắng mờ `.fg-white.fg-opacity-50`).
+- **4 thẻ chỉ số KPI (`row.g-5.mb-7`, `md:col-3`):** Hiển thị *Sinh viên (128 – 80%)*, *Đã nộp (96 – 75%)*, *Chưa nộp (32 – 25%)* và *Điểm TB (7.8 – 78%)* kèm thanh tiến độ cao `6px` (`--bs-progress-height: 6px`).
+- **Khối Tiến độ theo chương (`.card.shadow-sm.border-0` + `ul.list-group.list-group-flush`):** 4 dòng tiến độ Chương 1–4 với huy hiệu `.badge.theme-*` căn phải.
+- **CSS tùy chỉnh (`css/style.css`):** Dùng biến CSS trong `:root` (có màu nền mặc định ở chế độ sáng), trạng thái `:focus-visible`, `@media (max-width: 767.98px)` xếp chồng gọn trên điện thoại và `@media (prefers-color-scheme: dark)` không dùng `!important`.
 
 ### Các bài gần đây khác
-- **Bài 28 (`ex28/`):** Trình chiếu ảnh Carousel (`scroll-snap`) & Nav Pills / Tabs với Bootstrap 6.
+- **Bài 29 (`ex29/`):** Bảng kết quả học tập đáp ứng (`.table-responsive`, `thead[data-bs-theme="dark"]`, badges) & phân trang tương tác.
+- **Bài 28 (`ex28/`):** Trình chiếu ảnh Carousel (`scroll-snap`) & Nav Pills / Tabs.
 - **Bài 27 (`ex27/`):** Trang Danh lam thắng cảnh với Card, Dialog (`<dialog id="md">`) và Accordion (`<details name="ac">`).
 - **Bài 26 (`ex26/`):** Form đăng ký CLB Lập trình Web với Bootstrap 6 và xác thực JS.
 - **Bài 25 (`ex25/`):** Trang du lịch **CSE.TLU Travel** với Navbar Drawer và Grid 12 cột.
@@ -23,8 +25,8 @@ Xây dựng giao diện **“Bảng kết quả học tập”** bằng **Bootst
 cse122-2551271168/
 ├── .gitignore
 ├── README.md
-├── ex01/ ... ex28/
-└── ex29/
+├── ex01/ ... ex29/
+└── ex30/
     ├── index.html
     └── css/
         └── style.css
@@ -37,11 +39,11 @@ cse122-2551271168/
    git clone https://github.com/ngockhanh02042007-svg/cse122-2551271168.git
    cd cse122-2551271168
    ```
-2. Chạy máy chủ cục bộ cho bài muốn xem (ví dụ `ex29`):
+2. Chạy máy chủ cục bộ cho bài muốn xem (ví dụ `ex30`):
    ```bash
-   python -m http.server 8000 --directory ex29
+   python -m http.server 8000 --directory ex30
    ```
-3. Truy cập `http://localhost:8000` trên trình duyệt (Chrome/Edge) để xem bảng kết quả học tập, thử chuyển trang `1`/`2`/`3`/`Trước`/`Sau` và thu hẹp cửa sổ xuống `375px` để kiểm tra cuộn ngang của `.table-responsive`.
+3. Truy cập `http://localhost:8000` trên trình duyệt (Chrome/Edge) để xem giao diện Admin Dashboard trên desktop và kiểm tra bố cục responsive khi thu hẹp dưới `768px`.
 
 ## Author
 
