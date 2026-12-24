@@ -1,49 +1,61 @@
 "use strict";
 
-const digitParts = [
-  document.querySelector('[data-part="hour-tens"]'),
-  document.querySelector('[data-part="hour-ones"]'),
-  document.querySelector('[data-part="minute-tens"]'),
-  document.querySelector('[data-part="minute-ones"]'),
-  document.querySelector('[data-part="second-tens"]'),
-  document.querySelector('[data-part="second-ones"]')
-];
+const digitElements = {
+  hourTens: document.querySelector('[data-part="hour-tens"]'),
+  hourOnes: document.querySelector('[data-part="hour-ones"]'),
+  minuteTens: document.querySelector('[data-part="minute-tens"]'),
+  minuteOnes: document.querySelector('[data-part="minute-ones"]'),
+  secondTens: document.querySelector('[data-part="second-tens"]'),
+  secondOnes: document.querySelector('[data-part="second-ones"]')
+};
 
-const greeting = document.getElementById("loi-chao");
+const greetingElement = document.getElementById("loi-chao");
 
-function getTwoDigits(value) {
-  return String(value).padStart(2, "0");
+function splitDigits(value) {
+  return [Math.floor(value / 10), value % 10];
 }
 
-function setDigit(image, digit) {
-  image.src = `images/${String(digit).padStart(2, "0")}.gif`;
-  image.alt = String(Number(digit));
+function formatDigitSrc(digit) {
+  return `images/${String(digit).padStart(2, "0")}.gif`;
 }
 
-function updateGreeting(hour) {
-  if (hour >= 5 && hour < 12) {
-    greeting.textContent = "Chào buổi sáng";
-  } else if (hour >= 12 && hour < 18) {
-    greeting.textContent = "Chào buổi chiều";
-  } else {
-    greeting.textContent = "Chào buổi tối";
+function setDigitImage(element, digit) {
+  if (!element) {
+    return;
   }
+  const nextSrc = formatDigitSrc(digit);
+  if (element.getAttribute("src") !== nextSrc) {
+    element.setAttribute("src", nextSrc);
+    element.setAttribute("alt", String(digit));
+  }
+}
+
+function getGreetingByHour(hour) {
+  if (hour < 12) {
+    return "Chào buổi sáng!";
+  }
+  if (hour < 18) {
+    return "Chào buổi chiều!";
+  }
+  return "Chào buổi tối!";
 }
 
 function updateClock() {
   const now = new Date();
-  const values = [
-    getTwoDigits(now.getHours()),
-    getTwoDigits(now.getMinutes()),
-    getTwoDigits(now.getSeconds())
-  ];
+  const [hourTens, hourOnes] = splitDigits(now.getHours());
+  const [minuteTens, minuteOnes] = splitDigits(now.getMinutes());
+  const [secondTens, secondOnes] = splitDigits(now.getSeconds());
 
-  values.forEach((value, groupIndex) => {
-    setDigit(digitParts[groupIndex * 2], value[0]);
-    setDigit(digitParts[groupIndex * 2 + 1], value[1]);
-  });
+  setDigitImage(digitElements.hourTens, hourTens);
+  setDigitImage(digitElements.hourOnes, hourOnes);
+  setDigitImage(digitElements.minuteTens, minuteTens);
+  setDigitImage(digitElements.minuteOnes, minuteOnes);
+  setDigitImage(digitElements.secondTens, secondTens);
+  setDigitImage(digitElements.secondOnes, secondOnes);
 
-  updateGreeting(now.getHours());
+  if (greetingElement) {
+    greetingElement.textContent = getGreetingByHour(now.getHours());
+  }
 }
 
 updateClock();
