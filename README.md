@@ -12,7 +12,8 @@ Xây dựng giao diện quản trị **“CSE.TLU Admin — Bảng điều khi�
 - **Khối Tiến độ theo chương (`.card.shadow-sm.border-0` + `ul.list-group.list-group-flush`):** 4 dòng tiến độ Chương 1–4 với huy hiệu `.badge.theme-*` căn phải.
 - **CSS tùy chỉnh (`css/style.css`):** Dùng biến CSS trong `:root` (có màu nền mặc định ở chế độ sáng), trạng thái `:focus-visible`, `@media (max-width: 767.98px)` xếp chồng gọn trên điện thoại và `@media (prefers-color-scheme: dark)` không dùng `!important`.
 
-### Các bài gần đây khác
+### Các bài tiêu biểu khác
+- **Bài 13 (`ex13/`):** Đồng hồ số điện tử thời gian thực (`setInterval`) hiển thị 6 chữ số `images/00.gif`–`09.gif` và 2 dấu hai chấm `images/haicham.gif` trên nền `#000000`, kèm lời chào theo giờ hệ thống (`Chào buổi sáng!`, `Chào buổi chiều!`, `Chào buổi tối!`) chữ `#c62828` nền `#ffffff`. *(Lưu ý: dùng `ex13/index.html` thay cho `bai13.html` theo đúng quy chuẩn nộp bài.)*
 - **Bài 29 (`ex29/`):** Bảng kết quả học tập đáp ứng (`.table-responsive`, `thead[data-bs-theme="dark"]`, badges) & phân trang tương tác.
 - **Bài 28 (`ex28/`):** Trình chiếu ảnh Carousel (`scroll-snap`) & Nav Pills / Tabs.
 - **Bài 27 (`ex27/`):** Trang Danh lam thắng cảnh với Card, Dialog (`<dialog id="md">`) và Accordion (`<details name="ac">`).
